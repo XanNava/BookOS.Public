@@ -1,8 +1,8 @@
-using Alexander.Contracts;
-using Alexander.Services.Automation;
-using Alexander.Shared;
+using BookOS.Contracts;
+using BookOS.Services.Automation;
+using BookOS.Shared;
 
-namespace Alexander.Core;
+namespace BookOS.Core;
 
 // The shell command layer. Implements IDT so the Shell can drive this
 // without ever holding a concrete reference to a type from this
@@ -53,7 +53,7 @@ public sealed class CommandLayer(
 				: paths.LaunchFolder);
 
 		systemShell.WarmUp();
-		log.WriteLine("Alexander started.");
+		log.WriteLine("BookOS started.");
 
 		return null;
 	}

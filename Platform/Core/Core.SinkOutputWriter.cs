@@ -1,11 +1,11 @@
 using System.Text;
 
-using Alexander.Contracts;
-using Alexander.Shared;
+using BookOS.Contracts;
+using BookOS.Shared;
 
-namespace Alexander.Core;
+namespace BookOS.Core;
 
-// IOutputWriter for hosts that aren't a console (Alexander.Gui). Registered
+// IOutputWriter for hosts that aren't a console (BookOS.Gui). Registered
 // by CoreEntryPoint.CreateWithOutput in place of ConsoleOutputWriter, so
 // every command handler and background service writes to the host's sink
 // without knowing it.

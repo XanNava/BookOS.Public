@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Reflection;
 
-using Alexander.Contracts;
-using Alexander.Hosting;
-using Alexander.Services.Contracts;
-using Alexander.Shell;
+using BookOS.Contracts;
+using BookOS.Hosting;
+using BookOS.Services.Contracts;
+using BookOS.Shell;
 
 using var cancellationSource = new CancellationTokenSource();
 
@@ -20,7 +20,7 @@ var coreProjectPath = Path.Combine(
 	solutionRoot,
 	"Platform",
 	"Core",
-	"Alexander.Core.csproj");
+	"BookOS.Core.csproj");
 
 // NOTE: assumes Core was built in the same configuration/TFM as Shell.
 // Fine for local dev; parameterize if you ever publish these separately.
@@ -37,9 +37,9 @@ var coreAssemblyPath = Path.Combine(
 	"bin",
 	configuration,
 	"net8.0",
-	"Alexander.Core.dll");
+	"BookOS.Core.dll");
 
-// Host mode: started by Alexander.Gui with --host. Must come before
+// Host mode: started by BookOS.Gui with --host. Must come before
 // anything writes to the console - stdout carries the protocol.
 if (HostSession.IsRequested(args)) {
 	return await RunHostModeAsync();
@@ -53,7 +53,7 @@ if (HostSession.IsRequested(args)) {
 // instead of assuming it already exists.
 if (!File.Exists(coreAssemblyPath)) {
 	Console.WriteLine(
-		"Alexander.Core.dll was not found; building Core for the first time...");
+		"BookOS.Core.dll was not found; building Core for the first time...");
 	Console.WriteLine();
 
 	if (!await RunDotnetBuildAsync(
@@ -77,10 +77,10 @@ await host.LoadAsync(
 	shellBaseDirectory,
 	cancellationSource.Token);
 
-Console.WriteLine("Alexander - a folder worker");
+Console.WriteLine("BookOS - a folder worker");
 Console.WriteLine(
 	"/help: commands | /state: current folder + running services | " +
-	"/exit or /quit: close Alexander | /rebuild --confirm: rebuild + reload Core");
+	"/exit or /quit: close BookOS | /rebuild --confirm: rebuild + reload Core");
 Console.WriteLine(
 	"Tab/Right: complete one word at a time | Up/Down/Shift+Tab: cycle | Shift+Space: accept all");
 Console.WriteLine();
@@ -187,16 +187,25 @@ async Task<int> RunHostModeAsync() {
 		try {
 			// Always build in host mode: Shell has no project reference to
 			// Core, so building the Shell (or "dotnet run") never rebuilds
-			// it, and a stale Alexander.Core.dll would load silently. An
+			// it, and a stale BookOS.Core.dll would load silently. An
 			// up-to-date build is incremental and quick.
-			session.ReportStage(HostStages.Building, "Building Core…");
+			//
+			// One exception. The GUI starts several command windows' Shells
+			// together once the first one is ready and nothing has been saved
+			// since: it tells them so (BOOKOS_CORE_BUILT), and they load
+			// what it built instead of each building it again, in turn.
+			if (TakeCoreBuilt() && File.Exists(coreAssemblyPath)) {
+				Console.WriteLine("Core was just built for another command window - loading it.");
+			} else {
+				session.ReportStage(HostStages.Building, "Building Core…");
 
-			if (!await RunDotnetBuildAsync(coreProjectPath, launchFolder, session.Stopping)) {
-				session.ReportStage(
-					HostStages.Failed,
-					"Core failed to build. Fix the errors above, then use Restart.",
-					isError: true);
-				return 1;
+				if (!await RunDotnetBuildAsync(coreProjectPath, launchFolder, session.Stopping)) {
+					session.ReportStage(
+						HostStages.Failed,
+						"Core failed to build. Fix the errors above, then use Restart.",
+						isError: true);
+					return 1;
+				}
 			}
 
 			session.ReportStage(HostStages.Loading, "Loading Core…");
@@ -235,6 +244,15 @@ async Task<int> RunHostModeAsync() {
 	finally {
 		await coreHost.DisposeAsync();
 	}
+}
+
+// The GUI's word that Core is already built (see RunHostModeAsync). Read once and taken out of this
+// process's environment, so nothing the Shell starts inherits it.
+static bool TakeCoreBuilt() {
+	const string name = "BOOKOS_CORE_BUILT";
+	var built = Environment.GetEnvironmentVariable(name) == "1";
+	Environment.SetEnvironmentVariable(name, null);
+	return built;
 }
 
 static async Task PrintStartupMessageAsync(

@@ -1,6 +1,6 @@
-using Alexander.Contracts;
+using BookOS.Contracts;
 
-namespace Alexander.Core;
+namespace BookOS.Core;
 
 public sealed class CommandDispatcher {
 	private readonly CommandCatalog catalog;

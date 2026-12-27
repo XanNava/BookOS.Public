@@ -3,9 +3,9 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 
-using Alexander.Shared;
+using BookOS.Shared;
 
-namespace Alexander.Services.AI;
+namespace BookOS.Services.AI;
 
 //
 // AI - START
@@ -510,7 +510,7 @@ public enum AiFailure {
 	OutOfCredit
 }
 
-// Alexander's own limits (ai-prices.json) refused the request before it
+// BookOS's own limits (ai-prices.json) refused the request before it
 // was sent.
 public sealed class AiLimitException(string message) : InvalidOperationException(message);
 
@@ -534,7 +534,7 @@ public sealed class AiRefusalException(
 	// Where FileAppLog writes (AppPaths.LogsFile); the full path, so the
 	// GUI can show it as a link.
 	public static string LogFile => Path.Combine(
-		Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Alexander", "state", "logs.txt");
+		Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BookOS", "state", "logs.txt");
 
 	public AiReply Usage { get; } = usage;
 	public string? RequestId { get; } = requestId;

@@ -1,7 +1,7 @@
-using Alexander.Services.Contracts;
-using Alexander.Shared;
+using BookOS.Services.Contracts;
+using BookOS.Shared;
 
-namespace Alexander.Services.ToolPacks;
+namespace BookOS.Services.ToolPacks;
 
 // Builds a ToolPack by running a program's help and parsing it
 // (HelpTextParser): the top-level page lists subcommands, then each

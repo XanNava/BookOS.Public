@@ -1,4 +1,4 @@
-namespace Alexander.Contracts;
+namespace BookOS.Contracts;
 
 // What Core tells the shell to do after handling one line of input.
 public enum DtAction {

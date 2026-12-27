@@ -1,17 +1,17 @@
 using System.Text;
 using System.Threading.Channels;
 
-using Alexander.Contracts;
-using Alexander.Graphics;
-using Alexander.Hosting;
-using Alexander.Services.Contracts;
+using BookOS.Contracts;
+using BookOS.Graphics;
+using BookOS.Hosting;
+using BookOS.Services.Contracts;
 
-namespace Alexander.Shell;
+namespace BookOS.Shell;
 
-// Host mode: the Shell run by Alexander.Gui (with --host) instead of a
+// Host mode: the Shell run by BookOS.Gui (with --host) instead of a
 // person at a console. The Shell still does everything it always does -
 // builds Core, loads it through CoreHost, handles /rebuild - but talks to
-// the GUI over stdin/stdout (Alexander.Hosting protocol) instead of
+// the GUI over stdin/stdout (BookOS.Hosting protocol) instead of
 // drawing a prompt:
 //
 //   * Anything written to the console - build output included - becomes

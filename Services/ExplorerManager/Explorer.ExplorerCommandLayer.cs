@@ -1,13 +1,13 @@
 using System.Runtime.Versioning;
 
-using Alexander.Contracts;
-using Alexander.Services.Contracts;
-using Alexander.Shared;
+using BookOS.Contracts;
+using BookOS.Services.Contracts;
+using BookOS.Shared;
 
-namespace Alexander.Services.Explorer;
+namespace BookOS.Services.Explorer;
 
 // The Explorer service's command layer: the standalone app's CLI
-// (open, list, group add/remove/list, default, serve/stop) as Alexander
+// (open, list, group add/remove/list, default, serve/stop) as BookOS
 // commands. From the shell layer they're "/explorer open ...", etc.;
 // after "/explorer" transfers control here they're "open ...", and any
 // other text is treated as a folder to open.
@@ -294,7 +294,7 @@ internal sealed class ExplorerCommandLayer(
 
 	// --- helpers ---------------------------------------------------------
 
-	// Relative to Alexander's current folder (not the process's working
+	// Relative to BookOS's current folder (not the process's working
 	// directory, which is what the standalone app used), with %VARS%
 	// expanded and surrounding quotes dropped.
 	private string ResolvePath(string raw) {

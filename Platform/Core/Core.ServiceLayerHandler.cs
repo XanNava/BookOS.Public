@@ -1,6 +1,6 @@
-using Alexander.Contracts;
+using BookOS.Contracts;
 
-namespace Alexander.Core;
+namespace BookOS.Core;
 
 // Adapts one IServiceCommandLayer to the dispatcher's ICommandHandler
 // shape. CommandDispatcher creates one per registered layer, so a

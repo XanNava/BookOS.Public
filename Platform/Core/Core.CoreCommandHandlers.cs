@@ -1,8 +1,8 @@
-using Alexander.Contracts;
-using Alexander.Services.Automation;
-using Alexander.Shared;
+using BookOS.Contracts;
+using BookOS.Services.Automation;
+using BookOS.Shared;
 
-namespace Alexander.Core;
+namespace BookOS.Core;
 
 public sealed class CoreCommandHandlers(
 	CommandCatalog catalog,

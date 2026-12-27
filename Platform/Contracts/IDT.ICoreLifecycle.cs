@@ -1,4 +1,4 @@
-namespace Alexander.Contracts;
+namespace BookOS.Contracts;
 
 // Lifecycle of one Core generation: starting it up and tearing it down.
 public interface ICoreLifecycle : IAsyncDisposable {

@@ -1,4 +1,4 @@
-namespace Alexander.Shared;
+namespace BookOS.Shared;
 
 public sealed class AppState {
 	public string? CurrentFolder { get; set; }

@@ -1,12 +1,12 @@
-using Alexander.Contracts;
-using Alexander.Services.Contracts;
-using Alexander.Shared;
+using BookOS.Contracts;
+using BookOS.Services.Contracts;
+using BookOS.Shared;
 
-namespace Alexander.Services.ToolPacks;
+namespace BookOS.Services.ToolPacks;
 
 // Manages tool packs: "/tool learn --command=git" reads git's help into
 // a pack, and from then on "?git " completes git's subcommands and
-// flags. Registered by AddAlexanderToolPacks.
+// flags. Registered by AddBookOSToolPacks.
 public sealed class ToolPackCommandLayer(
 	IToolPackStore store,
 	ToolPackLearner learner,

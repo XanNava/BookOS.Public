@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Alexander.Shared;
+namespace BookOS.Shared;
 
 public static class JsonFiles {
 	public static JsonSerializerOptions Options { get; } =

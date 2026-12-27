@@ -4,7 +4,7 @@
 		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<RootNamespace>Alexander.Platform.Shared</RootNamespace>
+		<RootNamespace>BookOS.Platform.Shared</RootNamespace>
 	</PropertyGroup>
 
 </Project>

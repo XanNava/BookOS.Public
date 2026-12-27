@@ -1,13 +1,13 @@
 using System.Text;
 using System.Text.Json.Nodes;
 
-using Alexander.Services.AI;
-using Alexander.Shared;
+using BookOS.Services.AI;
+using BookOS.Shared;
 
-namespace Alexander.Services.Connections;
+namespace BookOS.Services.Connections;
 
-// What Alexander keeps about the outside services it talks to (the Services panel's tabs), under
-// %AppData%\Alexander\connections - never inside the repositories, never in a .wrk file, a document or a log:
+// What BookOS keeps about the outside services it talks to (the Services panel's tabs), under
+// %AppData%\BookOS\connections - never inside the repositories, never in a .wrk file, a document or a log:
 //   * ConnectionVault: secrets and sensitive data (a router's access token, the filtered bank page), each its own file,
 //     encrypted for this Windows account only (DPAPI, the same KeyProtection the AI keys use). Without Windows' protection
 //     nothing is saved (a refusal with the reason), never a plain copy.

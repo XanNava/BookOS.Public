@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
 using System.Runtime.Versioning;
 
-using Alexander.Shared;
+using BookOS.Shared;
 
-namespace Alexander.Services.Nightreign;
+namespace BookOS.Services.Nightreign;
 
 // What the commands and the tab use.
 public interface IGameEvents {
@@ -73,7 +73,7 @@ public sealed partial class GameEventWatcher(
 
 	private string recordKey = "";
 
-	private const string OwnerName = @"Local\Alexander.Nightreign.Events.Owner";
+	private const string OwnerName = @"Local\BookOS.Nightreign.Events.Owner";
 
 	private sealed class Square {
 		public PixelRect Rect;

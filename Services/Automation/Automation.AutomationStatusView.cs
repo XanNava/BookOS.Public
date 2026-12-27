@@ -1,6 +1,6 @@
-using Alexander.Graphics;
+using BookOS.Graphics;
 
-namespace Alexander.Services.Automation;
+namespace BookOS.Services.Automation;
 
 // The Automation service's custom window, and the example to copy for
 // other services: a live list of running folder services with a Stop

@@ -1,13 +1,13 @@
-using Alexander.Services.Contracts;
+using BookOS.Services.Contracts;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Services.Explorer;
+namespace BookOS.Services.Explorer;
 
 // Everything the Explorer service needs, registered by the service itself
-// so Core only has to call AddAlexanderExplorer().
+// so Core only has to call AddBookOSExplorer().
 public static class ExplorerServiceCollectionExtensions {
-	public static IServiceCollection AddAlexanderExplorer(
+	public static IServiceCollection AddBookOSExplorer(
 		this IServiceCollection services) {
 
 		// Explorer windows, Shell COM and user32 only exist on Windows.

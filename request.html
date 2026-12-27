@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<title>BetterOS request form</title>
+</head>
+<body>
+	<!-- Sends whoever opens this page on to the BetterOS request form. Its full address goes in `form` below. -->
+	<p id="note">Opening the BetterOS request form…</p>
+
+	<script>
+		var form = "";
+
+		if (form) {
+			location.replace(form);
+
+			var link = document.createElement("a");
+			link.href = form;
+			link.textContent = "Open the BetterOS request form";
+			document.getElementById("note").replaceChildren(link);
+		}
+		else {
+			document.getElementById("note").textContent = "The request form's address isn't set yet.";
+		}
+	</script>
+
+	<noscript><p>This page needs JavaScript to open the request form.</p></noscript>
+</body>
+</html>

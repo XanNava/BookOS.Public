@@ -1,6 +1,6 @@
 using System.Runtime.Versioning;
 
-namespace Alexander.Services.Nightreign;
+namespace BookOS.Services.Nightreign;
 
 // Pixels, in screen coordinates.
 public readonly record struct PixelRect(int X, int Y, int Width, int Height);

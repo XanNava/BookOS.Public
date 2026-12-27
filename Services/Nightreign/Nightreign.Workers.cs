@@ -1,7 +1,7 @@
-using Alexander.Contracts;
-using Alexander.Services.Desktop;
+using BookOS.Contracts;
+using BookOS.Services.Desktop;
 
-namespace Alexander.Services.Nightreign;
+namespace BookOS.Services.Nightreign;
 
 // The two services as hosts list them (the GUI's Services panel, and the
 // terminal's [svc] group): the screen capture and the encoder. Each says in

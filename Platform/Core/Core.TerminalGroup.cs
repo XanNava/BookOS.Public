@@ -1,9 +1,9 @@
 using System.Text.Json.Nodes;
 
-using Alexander.Contracts;
-using Alexander.Shared;
+using BookOS.Contracts;
+using BookOS.Shared;
 
-namespace Alexander.Core;
+namespace BookOS.Core;
 
 // "terminal.group" {heading, text, folder?} -> {shown: true}: shows a block
 // of output in this Shell's command window as its own group - the heading

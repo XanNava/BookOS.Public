@@ -2,19 +2,19 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.10.12224.181 stable
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alexander.Shared", "Platform\Shared\Alexander.Shared.csproj", "{44444444-4444-4444-4444-444444444444}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookOS.Shared", "Platform\Shared\BookOS.Shared.csproj", "{44444444-4444-4444-4444-444444444444}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alexander.Core", "Platform\Core\Alexander.Core.csproj", "{22222222-2222-2222-2222-222222222222}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookOS.Core", "Platform\Core\BookOS.Core.csproj", "{22222222-2222-2222-2222-222222222222}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alexander.Shell", "Platform\Shell\Alexander.Shell.csproj", "{33333333-3333-3333-3333-333333333333}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookOS.Shell", "Platform\Shell\BookOS.Shell.csproj", "{33333333-3333-3333-3333-333333333333}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alexander.Service", "Services\Alexander.Service.csproj", "{87AC4AE9-50D6-CE17-8EA1-2049473EB82F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookOS.Service", "Services\BookOS.Service.csproj", "{87AC4AE9-50D6-CE17-8EA1-2049473EB82F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alexander.IDT", "Platform\Contracts\Alexander.IDT.csproj", "{3873BBA3-A865-CF5D-9264-CBF6287EF422}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookOS.IDT", "Platform\Contracts\BookOS.IDT.csproj", "{3873BBA3-A865-CF5D-9264-CBF6287EF422}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alexander.Graphics", "Platform\Graphics\Alexander.Graphics.csproj", "{DC88FCB7-4032-D7CA-FE5F-BC5D37D34AF2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookOS.Graphics", "Platform\Graphics\BookOS.Graphics.csproj", "{DC88FCB7-4032-D7CA-FE5F-BC5D37D34AF2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alexander.Hosting", "Platform\Hosting\Alexander.Hosting.csproj", "{06728EFE-1FE3-C55E-455A-221F7182A933}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookOS.Hosting", "Platform\Hosting\BookOS.Hosting.csproj", "{06728EFE-1FE3-C55E-455A-221F7182A933}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

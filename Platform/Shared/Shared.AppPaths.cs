@@ -1,4 +1,4 @@
-namespace Alexander.Shared;
+namespace BookOS.Shared;
 
 public sealed class AppPaths {
 	// shellBaseDirectory is the Shell exe's own folder (AppContext.BaseDirectory
@@ -13,13 +13,13 @@ public sealed class AppPaths {
 		GlobalRoot = Path.Combine(
 			Environment.GetFolderPath(
 				Environment.SpecialFolder.ApplicationData),
-			"Alexander");
+			"BookOS");
 
 		StateFolder = Path.Combine(GlobalRoot, "state");
 		Directory.CreateDirectory(StateFolder);
 	}
 
-	// The folder Alexander was launched from - the starting point for
+	// The folder BookOS was launched from - the starting point for
 	// /cd, before the user moves anywhere else. Not necessarily the
 	// CURRENT folder at any later point; see AppState.CurrentFolder for
 	// that.
@@ -70,6 +70,6 @@ public sealed class AppPaths {
 	// portable with it (e.g. checked into source control alongside a
 	// project) rather than tracked centrally somewhere else.
 	public static string ServicesFolder(string folder) {
-		return Path.Combine(folder, ".alexander", "services");
+		return Path.Combine(folder, ".bookos", "services");
 	}
 }

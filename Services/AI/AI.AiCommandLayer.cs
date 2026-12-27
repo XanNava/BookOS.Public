@@ -1,13 +1,13 @@
-using Alexander.Contracts;
-using Alexander.Services.Contracts;
-using Alexander.Shared;
+using BookOS.Contracts;
+using BookOS.Services.Contracts;
+using BookOS.Shared;
 
-namespace Alexander.Services.AI;
+namespace BookOS.Services.AI;
 
 // The AI service's command layer. From the shell layer its commands are
 // "/ai ask", "/ai set", ...; after "/ai" transfers control here they're
 // just "ask", "set", ... and plain text is sent as a prompt (see
-// HandleTextAsync). Registered by AddAlexanderAi.
+// HandleTextAsync). Registered by AddBookOSAi.
 public sealed class AiCommandLayer(
 	IAiClient aiClient,
 	IAiClientStore clientStore,
@@ -406,7 +406,7 @@ public sealed class AiCommandLayer(
 		if (command.BareFlags.Contains("--api-key")) {
 			throw new CommandValidationException(
 				"--api-key needs the key. Type the command in a command window (GUI or console) " +
-				"and leave the value out: Alexander asks for it there, hidden. Or use --api-key-env NAME.");
+				"and leave the value out: BookOS asks for it there, hidden. Or use --api-key-env NAME.");
 		}
 	}
 

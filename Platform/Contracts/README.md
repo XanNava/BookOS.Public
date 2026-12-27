@@ -1,12 +1,12 @@
-# Alexander.Contracts
+# BookOS.Contracts
 
 The types that both sides of a reload agree on. The Shell holds Core only as an `IDT`, and a service plugs into Core only
 as an `IServiceCommandLayer`; both interfaces, and the plain data that travels with them, are defined here.
 
 | | |
 |---|---|
-| Project file | `Alexander.IDT.csproj` (the file kept its old name; the assembly did not) |
-| Assembly | `Alexander.Contracts` (net8.0) |
+| Project file | `BookOS.IDT.csproj` (the file kept its old name; the assembly did not) |
+| Assembly | `BookOS.Contracts` (net8.0) |
 | References | nothing |
 | Level | 0, contracts (see `LAYERS.md` in the folder above both solutions) |
 | Loaded by | the Shell, once, into the default load context; Core's context borrows it |
@@ -16,8 +16,8 @@ as an `IServiceCommandLayer`; both interfaces, and the plain data that travels w
 
 Core is loaded from bytes into a collectible `AssemblyLoadContext` and thrown away on every `/rebuild`. A type is the same
 type on both sides of that boundary only if both sides get it from the same place, and `PluginLoadContext` hands Core the
-Shell's copy of `Alexander.Contracts` (and `Alexander.Graphics`) instead of loading a second one. That is why the assembly
-name must stay `Alexander.Contracts`: the Shell shares it by name.
+Shell's copy of `BookOS.Contracts` (and `BookOS.Graphics`) instead of loading a second one. That is why the assembly
+name must stay `BookOS.Contracts`: the Shell shares it by name.
 
 ## What is in it
 
@@ -25,27 +25,27 @@ Two namespaces live in the one assembly. Files start with `IDT.`.
 
 | File | Namespace | What it holds |
 |---|---|---|
-| `IDT.cs` | `Alexander.Contracts` | `IDT`: a Core generation, `ICoreLifecycle` plus `ICoreInteraction` |
-| `IDT.ICoreLifecycle.cs` | `Alexander.Contracts` | `StartAsync` (called once after a load, also after a reload) and `IAsyncDisposable` |
-| `IDT.ICoreInteraction.cs` | `Alexander.Contracts` | `PromptLabel`, `GetCompletions(input)` (synchronous, called on every keystroke), `HandleInputAsync(line)` |
-| `IDT.DtResult.cs` | `Alexander.Contracts` | `DtAction` (`Continue`, `Exit`, `Rebuild`) and `DtResult` with its three factory methods |
-| `IDT.ICoreCalls.cs` | `Alexander.Contracts` | named calls: `CallNames`, `CallAsync(name, payloadJson)`, JSON in and out |
-| `IDT.ISessionInfo.cs` | `Alexander.Contracts` | `CurrentFolder` and `ActiveLayer`, read-only, for a host to show and save |
-| `IDT.IServiceWorkerSource.cs` | `Alexander.Contracts` | `ServiceWorkerInfo` and `IServiceWorkerSource`: the running folder workers |
-| `IDT.IAiAsker.cs` | `Alexander.Contracts` | `AskAsync` (one AI request for a Worker's AI step) and `AiAnswer` |
-| `IDT.ICommandPlanner.cs` | `Alexander.Contracts` | `DescribeAsync` / `PlanAsync` and the plan records (`PlannerInfo`, `CommandPlan`, ...) |
-| `IDT.IOutputSink.cs` | `Alexander.Contracts` | `IOutputSink` (where a non-console host gets output) and `IGroupOutputSink` (a heading with lines under it) |
-| `IDT.IServiceCommandLayer.cs` | `Alexander.Services.Contracts` | what a service implements to appear as `/<name> ...` |
-| `IDT.CommandDefinition.cs` | `Alexander.Services.Contracts` | `CommandDefinition` and `CommandFlag`: what `/help`, flag checks and completion read |
-| `IDT.ParsedCommand.cs` | `Alexander.Services.Contracts` | `ParsedCommand` (text, flags, bare flags), `ParsedCommand.From(line)`, `CommandValidationException` |
-| `IDT.ICurrentFolder.cs` | `Alexander.Services.Contracts` | the current folder, read-only, with `Resolve(path)` |
-| `IDT.SecretFlags.cs` | `Alexander.Services.Contracts` | `Redact`, `NeedsPrompt`, `Fill` for `--api-key` |
+| `IDT.cs` | `BookOS.Contracts` | `IDT`: a Core generation, `ICoreLifecycle` plus `ICoreInteraction` |
+| `IDT.ICoreLifecycle.cs` | `BookOS.Contracts` | `StartAsync` (called once after a load, also after a reload) and `IAsyncDisposable` |
+| `IDT.ICoreInteraction.cs` | `BookOS.Contracts` | `PromptLabel`, `GetCompletions(input)` (synchronous, called on every keystroke), `HandleInputAsync(line)` |
+| `IDT.DtResult.cs` | `BookOS.Contracts` | `DtAction` (`Continue`, `Exit`, `Rebuild`) and `DtResult` with its three factory methods |
+| `IDT.ICoreCalls.cs` | `BookOS.Contracts` | named calls: `CallNames`, `CallAsync(name, payloadJson)`, JSON in and out |
+| `IDT.ISessionInfo.cs` | `BookOS.Contracts` | `CurrentFolder` and `ActiveLayer`, read-only, for a host to show and save |
+| `IDT.IServiceWorkerSource.cs` | `BookOS.Contracts` | `ServiceWorkerInfo` and `IServiceWorkerSource`: the running folder workers |
+| `IDT.IAiAsker.cs` | `BookOS.Contracts` | `AskAsync` (one AI request for a Worker's AI step) and `AiAnswer` |
+| `IDT.ICommandPlanner.cs` | `BookOS.Contracts` | `DescribeAsync` / `PlanAsync` and the plan records (`PlannerInfo`, `CommandPlan`, ...) |
+| `IDT.IOutputSink.cs` | `BookOS.Contracts` | `IOutputSink` (where a non-console host gets output) and `IGroupOutputSink` (a heading with lines under it) |
+| `IDT.IServiceCommandLayer.cs` | `BookOS.Services.Contracts` | what a service implements to appear as `/<name> ...` |
+| `IDT.CommandDefinition.cs` | `BookOS.Services.Contracts` | `CommandDefinition` and `CommandFlag`: what `/help`, flag checks and completion read |
+| `IDT.ParsedCommand.cs` | `BookOS.Services.Contracts` | `ParsedCommand` (text, flags, bare flags), `ParsedCommand.From(line)`, `CommandValidationException` |
+| `IDT.ICurrentFolder.cs` | `BookOS.Services.Contracts` | the current folder, read-only, with `Resolve(path)` |
+| `IDT.SecretFlags.cs` | `BookOS.Services.Contracts` | `Redact`, `NeedsPrompt`, `Fill` for `--api-key` |
 
 ## How the pieces are found
 
 `IDT` is the only thing the Shell must be able to call. Everything else is optional: the Core instance the entry point
 returns also implements `ISessionInfo`, `IServiceWorkerSource`, `ICommandPlanner`, `IAiAsker`, `ICoreCalls` and
-`IServiceViewProvider` (the last one is in `Alexander.Graphics`), and a host asks with `is`. A host that doesn't care about
+`IServiceViewProvider` (the last one is in `BookOS.Graphics`), and a host asks with `is`. A host that doesn't care about
 one of them never has to know it exists.
 
 `ICoreCalls` is the escape hatch for new capabilities. A panel calls `Host.CallAsync("area.verb", json)`; the GUI sends a

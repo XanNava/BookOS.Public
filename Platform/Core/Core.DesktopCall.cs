@@ -1,8 +1,8 @@
 using System.Text.Json.Nodes;
 
-using Alexander.Services.Desktop;
+using BookOS.Services.Desktop;
 
-namespace Alexander.Core;
+namespace BookOS.Core;
 
 // "desktop.apps": the applications that have a window on the desktop, as
 // the terminal's [app] group shows them. {apps: [{name, process, pid,

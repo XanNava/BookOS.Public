@@ -1,8 +1,8 @@
 using System.Text;
 
-using Alexander.Shared;
+using BookOS.Shared;
 
-namespace Alexander.Core;
+namespace BookOS.Core;
 
 // The output writer every handler gets: passes everything on to the real
 // one (console or GUI), and also keeps a copy of what the command running

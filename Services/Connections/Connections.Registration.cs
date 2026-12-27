@@ -1,17 +1,17 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Services.Connections;
+namespace BookOS.Services.Connections;
 
-// The only place the connections module's interfaces are bound to classes (compare AddAlexanderNightreign).
+// The only place the connections module's interfaces are bound to classes (compare AddBookOSNightreign).
 public static class ConnectionsServiceCollectionExtensions {
-	public static IServiceCollection AddAlexanderConnections(this IServiceCollection services) {
+	public static IServiceCollection AddBookOSConnections(this IServiceCollection services) {
 		services.AddSingleton<ConnectionVault>();
 		services.AddSingleton<ConnectionConfig>();
 		services.AddSingleton<NetHealth>();
 		services.AddSingleton<PageDataToken>();
 		services.AddSingleton<PageDataStore>();
 		services.AddSingleton<PageDataReceiver>();
-		services.AddAlexanderRouters();
+		services.AddBookOSRouters();
 		return services;
 	}
 }

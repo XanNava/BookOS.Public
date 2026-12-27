@@ -1,21 +1,21 @@
-using Alexander.Contracts;
-using Alexander.Graphics;
-using Alexander.Services.AI;
-using Alexander.Services.Automation;
-using Alexander.Services.Connections;
-using Alexander.Services.Database;
-using Alexander.Services.Desktop;
-using Alexander.Services.Explorer;
-using Alexander.Services.Nightreign;
-using Alexander.Services.ToolPacks;
-using Alexander.Shared;
+using BookOS.Contracts;
+using BookOS.Graphics;
+using BookOS.Services.AI;
+using BookOS.Services.Automation;
+using BookOS.Services.Connections;
+using BookOS.Services.Database;
+using BookOS.Services.Desktop;
+using BookOS.Services.Explorer;
+using BookOS.Services.Nightreign;
+using BookOS.Services.ToolPacks;
+using BookOS.Shared;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Core;
+namespace BookOS.Core;
 
 // The one method Shell finds by reflection (see
-// Platform/Shell/Alexander.Platform.Shell.CoreHost.cs) to
+// Platform/Shell/BookOS.Platform.Shell.CoreHost.cs) to
 // build a new Core generation. launchFolder is Environment.CurrentDirectory
 // as seen by Shell; shellBaseDirectory is Shell's own exe folder (used
 // only for locating version.xml - see AppPaths.ResolveVersionFile).
@@ -24,7 +24,7 @@ public static class CoreEntryPoint {
 		return Build(launchFolder, shellBaseDirectory, output: null);
 	}
 
-	// For hosts that aren't a console (Alexander.Gui): output goes to the
+	// For hosts that aren't a console (BookOS.Gui): output goes to the
 	// sink instead. A separate name rather than an overload, because the
 	// Shell looks Create up by name and an overload would make that
 	// lookup ambiguous.
@@ -45,17 +45,17 @@ public static class CoreEntryPoint {
 		var paths = new AppPaths(launchFolder, shellBaseDirectory);
 
 		services
-			.AddAlexanderShared(paths)
-			.AddAlexanderCore()
-			.AddAlexanderFolderServices()
-			.AddAlexanderAi()
-			.AddAlexanderExplorer()
-			.AddAlexanderDesktop()
-			.AddAlexanderDatabase()
-			.AddAlexanderNightreign()
-			.AddAlexanderConnections()
-			.AddAlexanderToolPacks()
-			.AddAlexanderCommandHandlers();
+			.AddBookOSShared(paths)
+			.AddBookOSCore()
+			.AddBookOSFolderServices()
+			.AddBookOSAi()
+			.AddBookOSExplorer()
+			.AddBookOSDesktop()
+			.AddBookOSDatabase()
+			.AddBookOSNightreign()
+			.AddBookOSConnections()
+			.AddBookOSToolPacks()
+			.AddBookOSCommandHandlers();
 
 		// Registered last, so it's what IOutputWriter resolves to: the
 		// host's writer (GUI sink or console), recorded for .terminal.log.

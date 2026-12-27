@@ -1,12 +1,12 @@
 using System.Text;
 using System.Threading.Channels;
 
-using Alexander.Contracts;
-using Alexander.Graphics;
-using Alexander.Hosting;
-using Alexander.Services.Contracts;
+using BookOS.Contracts;
+using BookOS.Graphics;
+using BookOS.Hosting;
+using BookOS.Services.Contracts;
 
-namespace Alexander.Shell;
+namespace BookOS.Shell;
 
 internal sealed partial class HostSession
 {

@@ -1,6 +1,6 @@
-using Alexander.Contracts;
+using BookOS.Contracts;
 
-namespace Alexander.Services.Automation;
+namespace BookOS.Services.Automation;
 
 // The running folder services, for hosts that list service workers (the
 // GUI's Services panel).

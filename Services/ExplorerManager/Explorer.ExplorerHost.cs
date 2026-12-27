@@ -1,12 +1,12 @@
 using System.Collections.Concurrent;
 using System.Runtime.Versioning;
 
-using Alexander.Shared;
+using BookOS.Shared;
 
-namespace Alexander.Services.Explorer;
+namespace BookOS.Services.Explorer;
 
 // Replaces the standalone app's "serve" process. Shell COM objects only
-// work on the STA thread that created them, and Alexander's commands run
+// work on the STA thread that created them, and BookOS's commands run
 // on whatever thread the shell loop uses - so this owns one dedicated STA
 // thread, creates the ExplorerManager there, and runs every Open/List on
 // it. It also owns the optional focus tracker (the old PollLoop).

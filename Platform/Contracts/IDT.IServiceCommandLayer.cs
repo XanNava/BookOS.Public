@@ -1,6 +1,6 @@
-using Alexander.Contracts;
+using BookOS.Contracts;
 
-namespace Alexander.Services.Contracts;
+namespace BookOS.Services.Contracts;
 
 // A service's own command layer. Registering one in DI as
 // IServiceCommandLayer is all it takes to hook it into the shell

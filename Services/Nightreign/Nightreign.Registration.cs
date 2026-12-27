@@ -1,13 +1,13 @@
 using System.Runtime.Versioning;
 
-using Alexander.Contracts;
-using Alexander.Graphics;
-using Alexander.Services.Desktop;
-using Alexander.Services.Contracts;
+using BookOS.Contracts;
+using BookOS.Graphics;
+using BookOS.Services.Desktop;
+using BookOS.Services.Contracts;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Services.Nightreign;
+namespace BookOS.Services.Nightreign;
 
 // The composition root of the game-events module: the one place that knows
 // which class stands behind which interface. Everything else takes what it
@@ -27,12 +27,12 @@ namespace Alexander.Services.Nightreign;
 //   IServiceCommandLayer   <- GameEventCommandLayer  (IGameEvents, GameEventWatcher, IRecordingEncoder, IOutputWriter)
 //   IServiceViewProvider   <- GameEventViewProvider  (IGameEvents, IRecordingEncoder)
 //
-// Needs IDesktop (Services\Desktop, AddAlexanderDesktop) registered too.
+// Needs IDesktop (Services\Desktop, AddBookOSDesktop) registered too.
 //
 // All single instances; the watcher is disposed with the container (that
 // stops its thread and lets the screen go).
 public static class NightreignServiceCollectionExtensions {
-	public static IServiceCollection AddAlexanderNightreign(this IServiceCollection services) {
+	public static IServiceCollection AddBookOSNightreign(this IServiceCollection services) {
 		// Desktop duplication and user32 are Windows only: elsewhere /game
 		// and its tab simply aren't there.
 		if (!OperatingSystem.IsWindows()) {
