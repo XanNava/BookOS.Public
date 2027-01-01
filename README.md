@@ -1,5 +1,7 @@
 # BookOS
 
+**Download coming soon.**
+
 > **⚠️ Read the license before you use this software.**
 >
 > BookOS is **proprietary, source-available software, not open source.** Using it
